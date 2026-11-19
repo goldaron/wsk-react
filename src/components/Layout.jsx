@@ -1,7 +1,7 @@
 import {Link, Outlet} from 'react-router';
 
 // Jaettu asettelukomponentti (Layout), joka sisältää navigaatiopalkin.
-// Lapsireittien (Home, Profile, Upload, Single) sisältö piirretään <Outlet />-kohtaan.
+// Lapsireittien sisältö piirretään <Outlet />-kohtaan.
 const Layout = () => {
   return (
     <div>
@@ -18,11 +18,17 @@ const Layout = () => {
             <li>
               <Link to="/upload">Upload</Link>
             </li>
+            <li>
+              <Link to="/login">Login</Link>
+            </li>
+            <li>
+              <Link to="/logout">Logout</Link>
+            </li>
           </ul>
         </nav>
       </header>
       <main>
-        {/* Outlet on paikkamerkki, johon aktiivisen reitin (esim. Home tai Profile) sisältö renderöidään */}
+        {/* Outlet on paikkamerkki, johon aktiivisen reitin sisältö renderöidään */}
         <Outlet />
       </main>
     </div>
