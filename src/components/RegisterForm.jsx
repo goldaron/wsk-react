@@ -24,7 +24,7 @@ const RegisterForm = () => {
       const registerResult = await postUser(inputs);
       console.log('registerResult:', registerResult);
     } catch (error) {
-      console.error('Register error:', error.message);
+      alert(error.message);
     }
   }
 

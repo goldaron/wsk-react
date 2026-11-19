@@ -1,11 +1,9 @@
-import {useNavigate} from 'react-router';
-import {useAuthentication} from '../hooks/apiHooks';
+import {useUserContext} from '../hooks/contextHooks';
 import useForm from '../hooks/formHooks';
 
-// Kirjautumislomakekomponentti
+// Kirjautumislomakekomponentti, joka käyttää UserContextin handleLogin-funktiota
 const LoginForm = () => {
-  const {postLogin} = useAuthentication();
-  const navigate = useNavigate();
+  const {handleLogin} = useUserContext();
 
   // Lomakkeen kenttien alkuarvot
   const initValues = {
@@ -19,19 +17,12 @@ const LoginForm = () => {
     initValues,
   );
 
-  // Kutsutaan kun kirjautumislomake lähetetään (function-määrittely nostetaan / hoisted automaattisesti)
+  // Kutsutaan kun kirjautumislomake lähetetään
   async function doLogin() {
     try {
-      const loginResult = await postLogin(inputs);
-      console.log('loginResult:', loginResult);
-      // Tallennetaan palvelimen palauttama JWT-token selaimen localStorageen
-      if (loginResult.token) {
-        localStorage.setItem('token', loginResult.token);
-      }
-      // Ohjataan käyttäjä onnistuneen kirjautumisen jälkeen etusivulle
-      navigate('/');
+      await handleLogin(inputs);
     } catch (error) {
-      console.error('Login error:', error.message);
+      alert(error.message);
     }
   }
 
