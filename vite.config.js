@@ -4,5 +4,5 @@ import {defineConfig} from 'vite';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/~santeel/wsk-react-tailwind/upload/',
+  base: '/~santeel/wsk-react-tailwind/main/',
 });

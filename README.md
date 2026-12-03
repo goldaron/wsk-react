@@ -1,6 +1,6 @@
 # React + Vite
 
-Open [WSK React - Upload](https://users.metropolia.fi/~santeel/wsk-react-tailwind/upload/index.html) to view it in the browser.
+Open [WSK React App](https://users.metropolia.fi/~santeel/wsk-react-tailwind/main/index.html) to view it in the browser.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
