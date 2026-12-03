@@ -4,5 +4,5 @@ import {defineConfig} from 'vite';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/~santeel/react-app/',
+  base: '/~santeel/wsk-react-tailwind/custom-hooks/',
 });
