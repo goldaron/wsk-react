@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useState} from 'react';
 import {fetchData} from '../utils/fetchData';
 
-// Oma custom hook mediatiedostojen ja niiden julkaisijoiden hakemiseen rajapinnasta
+// Oma custom hook mediatiedostojen hakemiseen ja uuden median tallentamiseen
 const useMedia = () => {
   const [mediaArray, setMediaArray] = useState([]);
 
@@ -30,7 +30,34 @@ const useMedia = () => {
     getMedia();
   }, []);
 
-  return {mediaArray};
+  // Tallentaa ladatun tiedoston metatiedot (otsikko, kuvaus, tiedostonimi, koko, tyyppi) Media API:in
+  const postMedia = async (file, inputs, token) => {
+    // Luodaan Media API:n odottama objekti yhdistämällä lomakkeen tiedot (inputs) ja tiedostopalvelimen vastaus (file.data)
+    const mediaObject = {
+      title: inputs.title,
+      description: inputs.description,
+      filename: file.data.filename,
+      media_type: file.data.media_type,
+      filesize: file.data.filesize,
+    };
+
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(mediaObject),
+    };
+
+    const mediaResult = await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/media',
+      fetchOptions,
+    );
+    return mediaResult;
+  };
+
+  return {mediaArray, postMedia};
 };
 
 // Custom hook kirjautumiseen (autentikaatioon)
@@ -89,4 +116,31 @@ const useUser = () => {
   return {getUserByToken, postUser};
 };
 
-export {useMedia, useAuthentication, useUser};
+// Custom hook fyysisen tiedoston lähettämiseen tiedostopalvelimelle (Upload API) FormData-objektina
+const useFile = () => {
+  const postFile = async (file, token) => {
+    // Luodaan FormData-objekti ja liitetään valittu tiedosto avaimella 'file'
+    const formData = new FormData();
+    formData.append('file', file);
+
+    // Huom: Content-Type-otsaketta EI aseteta käsin FormDataa käytettäessä,
+    // selain asettaa multipart/form-data ja boundary-arvon automaattisesti
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+      body: formData,
+    };
+
+    const fileResult = await fetchData(
+      import.meta.env.VITE_UPLOAD_SERVER + '/upload',
+      fetchOptions,
+    );
+    return fileResult;
+  };
+
+  return {postFile};
+};
+
+export {useMedia, useAuthentication, useUser, useFile};
