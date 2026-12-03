@@ -15,6 +15,7 @@ const App = () => {
         {/* Layout toimii kehyksenä (sisältää navigaation), jonka <Outlet />-kohtaan lapsireitit renderöidään */}
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/index.html" element={<Home />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/upload" element={<Upload />} />
           <Route path="/single" element={<Single />} />
