@@ -1,5 +1,7 @@
 # React + Vite
 
+Open [WSK React - State Management](https://users.metropolia.fi/~santeel/wsk-react-tailwind/state-management/index.html) to view it in the browser.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
