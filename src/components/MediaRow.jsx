@@ -65,11 +65,11 @@ const MediaRow = (props) => {
         <img
           src={item.thumbnail}
           alt={item.title}
-          className="block h-20 w-28 rounded-md object-cover bg-slate-200 dark:bg-slate-800"
+          className="block h-16 w-24 shrink-0 rounded-md object-cover bg-slate-200 dark:bg-slate-800"
         />
       </td>
       <td className="p-3 font-medium">{item.title}</td>
-      <td className="p-3 text-sm text-slate-600 dark:text-slate-300">
+      <td className="max-w-md p-3 text-sm break-words text-slate-600 dark:text-slate-300">
         {item.description}
       </td>
       {/* Näytetään Auth API:sta haettu median omistajan käyttäjänimi */}
