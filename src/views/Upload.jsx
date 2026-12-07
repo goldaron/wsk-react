@@ -48,35 +48,47 @@ const Upload = () => {
   }
 
   return (
-    <>
-      <h1>Upload</h1>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="title">Title</label>
+    <section className="max-w-lg space-y-4">
+      <h1 className="text-2xl font-bold">Upload</h1>
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div className="flex flex-col gap-1">
+          <label htmlFor="title" className="text-sm font-medium">
+            Title
+          </label>
           <input
             name="title"
             type="text"
             id="title"
             onChange={handleInputChange}
+            className="rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm focus:border-blue-600 focus:outline-none dark:border-slate-700"
           />
         </div>
-        <div>
-          <label htmlFor="description">Description</label>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="description" className="text-sm font-medium">
+            Description
+          </label>
           <textarea
             name="description"
             rows={5}
             id="description"
             onChange={handleInputChange}
+            className="rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm focus:border-blue-600 focus:outline-none dark:border-slate-700"
           ></textarea>
         </div>
-        <div>
-          <label htmlFor="file">File</label>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="file" className="text-sm font-medium">
+            File
+          </label>
           <input
             name="file"
             type="file"
             id="file"
             accept="image/*, video/*"
             onChange={handleFileChange}
+            className="block w-full text-sm file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-slate-200 file:px-3 file:py-2 file:text-sm file:font-semibold hover:file:bg-slate-300 dark:file:bg-slate-800 dark:file:text-slate-100 dark:hover:file:bg-slate-700"
           />
         </div>
         {/* Näytetään valitun kuvan esikatselu tai paikkamerkkikuva */}
@@ -88,15 +100,17 @@ const Upload = () => {
           }
           alt="preview"
           width="200"
+          className="block rounded-lg border border-slate-200 object-cover dark:border-slate-700"
         />
         <button
           type="submit"
           disabled={file && inputs.title.length > 3 ? false : true}
+          className="cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Upload
         </button>
       </form>
-    </>
+    </section>
   );
 };
 

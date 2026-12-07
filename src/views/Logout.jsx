@@ -10,10 +10,10 @@ const Logout = () => {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <>
-      <h2>Logout</h2>
-      <p>Logging out...</p>
-    </>
+    <section className="space-y-2">
+      <h2 className="text-2xl font-bold">Logout</h2>
+      <p className="text-slate-600 dark:text-slate-300">Logging out...</p>
+    </section>
   );
 };
 

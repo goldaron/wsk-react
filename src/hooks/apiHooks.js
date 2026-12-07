@@ -57,7 +57,39 @@ const useMedia = () => {
     return mediaResult;
   };
 
-  return {mediaArray, postMedia};
+  // Poistaa mediatiedoston Media API:sta tunnisteen (id) perusteella
+  const deleteMedia = async (id, token) => {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+    const deleteResult = await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/media/' + id,
+      fetchOptions,
+    );
+    return deleteResult;
+  };
+
+  // Päivittää mediatiedoston tiedot (esim. title, description) Media API:ssa
+  const modifyMedia = async (id, inputs, token) => {
+    const fetchOptions = {
+      method: 'PUT',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    };
+    const modifyResult = await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/media/' + id,
+      fetchOptions,
+    );
+    return modifyResult;
+  };
+
+  return {mediaArray, postMedia, deleteMedia, modifyMedia};
 };
 
 // Custom hook kirjautumiseen (autentikaatioon)
@@ -143,4 +175,59 @@ const useFile = () => {
   return {postFile};
 };
 
-export {useMedia, useAuthentication, useUser, useFile};
+// Custom hook tykkäysten (likes) hallintaan Media API:n /likes-päätepisteiden kautta
+const useLike = () => {
+  // Lisää tykkäyksen mediatiedostolle (POST /likes)
+  const postLike = async (media_id, token) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({media_id}),
+    };
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/likes',
+      fetchOptions,
+    );
+  };
+
+  // Poistaa käyttäjän tykkäyksen like_id:n perusteella (DELETE /likes/:id)
+  const deleteLike = async (like_id, token) => {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/likes/' + like_id,
+      fetchOptions,
+    );
+  };
+
+  // Hakee mediatiedoston tykkäysten kokonaismäärän (GET /likes/count/:media_id)
+  const getLikeCountByMediaId = useCallback(async (media_id) => {
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/likes/count/' + media_id,
+    );
+  }, []);
+
+  // Hakee kirjautuneen käyttäjän tykkäyksen tietylle medialle (GET /likes/bymedia/user/:media_id)
+  const getLikeByUser = useCallback(async (media_id, token) => {
+    const fetchOptions = {
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/likes/bymedia/user/' + media_id,
+      fetchOptions,
+    );
+  }, []);
+
+  return {postLike, deleteLike, getLikeCountByMediaId, getLikeByUser};
+};
+
+export {useMedia, useAuthentication, useUser, useFile, useLike};
